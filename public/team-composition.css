@@ -1,0 +1,74 @@
+/* Each silhouette is positioned on the same shelf. Slot zero always belongs
+   to the viewer, including when someone else started the team. */
+.tank-composition {
+  position:relative;isolation:isolate;display:block;
+  width:min(100%,var(--stage-width,27rem));aspect-ratio:1.45;
+  margin:0 auto;padding:0;border:0;list-style:none;
+}
+.tank-composition::before {
+  content:"";position:absolute;inset:88% 6% 0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 25% at 50% 66%,rgb(48 48 35 / 17%),transparent);
+}
+.tank-composition > :is(.team-bottle,.team-tank) {
+  position:absolute;left:var(--x);bottom:var(--lift);z-index:var(--depth);
+  width:var(--size);aspect-ratio:256 / 304;min-width:0;min-height:0;
+  margin:0;padding:0;transform:translateX(-50%);
+}
+.tank-composition :is(.team-vessel,.team-tank-glass) {
+  position:relative;display:block;width:100%;height:100%;
+}
+.tank-composition :is(canvas,svg) {display:block;width:100%;height:100%}
+
+/* A broad arc, a close huddle, and a cluster spilling over one shoulder. */
+.tank-composition > [data-slot="0"] {--size:56%;--x:47%;--lift:2.5%;--depth:3}
+.tank-composition > [data-slot="1"] {--size:35%;--x:72.5%;--lift:13%;--depth:2}
+.tank-composition > [data-slot="2"] {--size:31%;--x:21%;--lift:9%;--depth:1}
+.tank-composition > [data-slot="3"] {--size:21%;--x:83%;--lift:1%;--depth:4}
+.tank-composition > [data-slot="4"] {--size:17%;--x:28%;--lift:0%;--depth:5}
+#team-bottles[data-tank-layout="tuck"] > [data-slot="3"] {--x:77%;--lift:12%}
+
+.tank-composition[data-tank-layout="flank"] > [data-slot="0"] {--x:50%;--size:55%}
+.tank-composition[data-tank-layout="flank"] > [data-slot="1"] {--x:26%;--size:35%;--lift:22%}
+.tank-composition[data-tank-layout="flank"] > [data-slot="2"] {--x:75%;--size:31%;--lift:17%}
+.tank-composition[data-tank-layout="flank"] > [data-slot="3"] {--x:14%;--size:21%;--lift:1%}
+.tank-composition[data-tank-layout="flank"] > [data-slot="4"] {--x:84%;--size:19%;--lift:2%}
+
+.tank-composition[data-tank-layout="peek"] > [data-slot="0"] {--x:43%;--size:57%}
+.tank-composition[data-tank-layout="peek"] > [data-slot="1"] {--x:67%;--size:35%;--lift:22%}
+.tank-composition[data-tank-layout="peek"] > [data-slot="2"] {--x:79%;--size:24%;--lift:14%}
+.tank-composition[data-tank-layout="peek"] > [data-slot="3"] {--x:86%;--size:16%;--lift:2%}
+.tank-composition[data-tank-layout="peek"] > [data-slot="4"] {--x:21%;--size:25%;--lift:0%}
+.tank-composition[data-count="1"] > [data-slot="0"] {--x:50%}
+.tank-composition[data-count="2"][data-tank-layout="flank"] > [data-slot="0"] {--x:56%}
+.tank-composition[data-count="2"][data-tank-layout="tuck"] > [data-slot="0"] {--x:43%}
+.tank-composition[data-count="2"][data-tank-layout="tuck"] > [data-slot="1"] {--x:68%}
+
+.tank-composition .team-bottle {
+  pointer-events:none;appearance:none;background:transparent;border:0;
+}
+.tank-composition .team-bottle::after {
+  content:"";position:absolute;inset:0;pointer-events:auto;
+  clip-path:polygon(18% 6%,69% 1%,78% 29%,91% 51%,97% 75%,86% 95%,39% 99%,8% 88%,2% 65%,16% 44%,28% 32%);
+}
+.tank-composition .team-bottle[data-self="true"],
+.tank-composition .team-tank[data-self="true"] .team-tank-glass {
+  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+}
+.tank-composition .team-bottle[data-self="true"]:active,
+.tank-composition .team-tank[data-self="true"] .team-tank-glass:active {cursor:grabbing}
+.tank-composition .team-tank[data-self="false"] {pointer-events:none}
+.tank-composition .team-bottle:focus-visible {outline:0}
+.tank-composition .team-bottle:focus-visible .team-vessel {
+  filter:drop-shadow(1px 0 1px #2856a5) drop-shadow(-1px 0 1px #2856a5);
+}
+@media (hover:hover) and (pointer:fine) {
+  .tank-composition .team-bottle:hover .team-vessel {filter:drop-shadow(0 2px 2px rgb(40 46 41 / 22%))}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tank-composition > :is(.team-bottle,.team-tank) {
+    transition:left .24s cubic-bezier(.22,.75,.2,1),bottom .24s cubic-bezier(.22,.75,.2,1),width .24s cubic-bezier(.22,.75,.2,1);
+  }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .team-rack .tank-composition {--stage-width:46dvh}
+}

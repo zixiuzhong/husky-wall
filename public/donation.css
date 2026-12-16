@@ -1,0 +1,17 @@
+.rail-top .wall-donate {
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;flex:none;
+  min-height:2.75rem;padding-inline:.4rem;border-radius:.5rem;
+  color:var(--ds-text,var(--ink));font:650 .875rem/1.1 var(--body-font,system-ui);text-decoration:none;
+}
+.rail-top .wall-donate svg {flex:none;color:var(--accent)}
+.rail-top .wall-donate:focus-visible {outline:2px solid var(--ds-border-focused,var(--accent));outline-offset:1px}
+@media (hover:hover) and (pointer:fine) {
+  .rail-top .wall-donate:hover {text-decoration:underline;text-underline-offset:.2em}
+}
+@media (max-width:700px) and (orientation:portrait) {
+  .rail-top .wall-donate {
+    position:absolute;inset-inline-end:0;inset-block-start:100%;
+    padding-inline:.5rem;background:var(--ds-surface,var(--paper));border:1px solid var(--ds-border,var(--line));
+  }
+  #wall-app .masthead .rail-top:has(.wall-donate) {position:relative;z-index:5}
+}

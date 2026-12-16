@@ -1,0 +1,19 @@
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/Bricolage-Grotesque.ttf") format("truetype");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{background:#faf9f4;color:#222923;font-family:"Bricolage Grotesque","PingFang SC",sans-serif}
+body{margin:0}
+main{width:min(1180px,100%);margin:auto;padding:clamp(20px,4vw,48px)}
+h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.055em;margin:.45em 0 .15em}
+header p{margin:.3em 0 1.8em;color:#51584f}
+a{color:inherit;text-underline-offset:.2em}
+#materials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}
+article{min-width:0}
+.sample{display:block;text-decoration:none}
+.sample img{display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;border-radius:3px}
+h2{margin:.53em 0 .25em;font-size:clamp(18px,2vw,25px);letter-spacing:-.04em;line-height:1.07}
+.sample:hover h2{text-decoration:underline}
+.details{display:flex;align-items:baseline;justify-content:space-between;gap:7px;color:#495247;font-size:14px}
+.details a{white-space:nowrap}
+a:focus-visible{outline:2px solid #9a2736;outline-offset:3px}
+@media(max-width:760px){#materials{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 12px}.details{flex-wrap:wrap;font-size:13px}}
+@media(max-width:420px){#materials{grid-template-columns:1fr}}

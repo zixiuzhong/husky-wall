@@ -1,0 +1,41 @@
+/* Only loaded for a wall opened from the material review. The controls share the
+   existing wall sign, so the interactive map and posting tools retain their space. */
+body:not(.map-open) #wall-app[data-material-review]:not(.editing) #board-building {
+  display: none;
+}
+.material-review {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  gap: .35rem .65rem;
+  color: inherit;
+  pointer-events: auto;
+  font: 550 clamp(12px,.88vw,15px)/1.25 var(--body-font,system-ui,sans-serif);
+}
+.material-review-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .12em .55em;
+  min-width: 0;
+}
+.material-review-count { white-space: nowrap; color: inherit; font-variant-numeric: tabular-nums; }
+.material-review-steps { display: inline-flex; }
+.material-review button {
+  min-height: 30px;
+  padding: .22em .6em;
+  background: #fffcf5;
+  border: 1px solid #aab0a5;
+  border-radius: .2rem 0 0 .2rem;
+  color: #222d26;
+  white-space: nowrap;
+  font: inherit;
+}
+.material-review button + button { margin-left: -1px; border-radius: 0 .2rem .2rem 0; }
+.material-review button:enabled:hover { background: #e9eee5; }
+.material-review button:focus-visible { position: relative; z-index: 1; }
+.material-review button:disabled { color: #687168; background: #f2f2eb; border-color: #c0c5bd; }
+body.map-open .material-review, .workspace.editing .material-review { display: none; }
+@media (pointer: coarse) { .material-review button { min-height: 40px; padding-inline: .65rem; } }

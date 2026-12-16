@@ -1,0 +1,148 @@
+/* The wall and its margin form a single workspace. The tools share one track
+   with their open inspector so the wall and the ink never jump sideways. */
+:root[data-design=ink] {
+  --rail:clamp(16.75rem,23vw,23rem);
+  --rail-inset:clamp(0.875rem,1.45vw,1.5rem);
+  --press-ease:cubic-bezier(.23,1,.32,1);
+  --ds-font-family-body:"DM Sans",Arial,sans-serif;
+  --ds-font-family-heading:"Bricolage Grotesque",var(--ds-font-family-body);
+}
+#wall-app[data-studio] .side-rail {
+  display:grid;grid-template-areas:"identity" "tools" "ink";
+  grid-template-rows:auto minmax(0,1fr) clamp(10rem,28dvh,18.75rem);
+  padding:clamp(1rem,3dvh,2rem) var(--rail-inset) var(--ds-space-100);
+  gap:clamp(.75rem,2.2dvh,1.45rem);
+}
+#wall-app[data-studio] .rail-top {grid-area:identity}
+@media (min-width:701px), (orientation:landscape) {
+  #wall-app[data-studio] .rail-top {
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+    column-gap:clamp(.12rem,.35vw,.46rem);
+  }
+  #wall-app[data-studio] .profile-button {grid-area:1/1;justify-self:start}
+  #wall-app[data-studio] .wall-team-button {grid-area:1/2}
+  #wall-app[data-studio] .guide-button {grid-area:1/3}
+  #wall-app[data-studio] .wall-donate {grid-area:2/2/3/4;justify-self:end}
+  #wall-app[data-studio] .identity strong {white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+#wall-app[data-studio] #tool-rack {grid-area:tools;gap:clamp(0.5rem,1.4dvh,1rem)}
+#wall-app[data-studio] .tool {
+  justify-content:center;gap:var(--ds-space-150);padding:clamp(.875rem,1.4vw,1.5rem);
+  border-radius:var(--ds-radius-large);
+}
+#wall-app[data-studio] .tool-icon {min-height:1.375rem}
+#wall-app[data-studio] #editor-panel .wbe-brushes .wbe-tile {
+  min-height:3.35rem;gap:.2rem;padding:.35rem .15rem;
+}
+#wall-app[data-studio] .wbe-brush-name {font-size:.825rem}
+#wall-app[data-studio] .wbe-brushes .wbe-tile svg {width:1.65rem;height:1.65rem}
+#wall-app[data-studio] .side-rail > #editor-panel {
+  position:relative;inset:auto;grid-area:tools;align-self:stretch;
+  width:100%;height:100%;min-height:0;max-height:none;
+  border-radius:var(--ds-radius-large);transform:none;z-index:8;
+}
+#wall-app[data-studio] .wbe-options {flex:1 1 auto}
+#wall-app[data-studio] .wbe-tiles[aria-label="Typeface"] {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#wall-app[data-studio].editing #tool-rack {visibility:hidden}
+#wall-app[data-studio] .ink-dock {
+  grid-area:ink;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  grid-template-rows:minmax(3rem,.68fr) minmax(0,1fr);
+  align-items:end;column-gap:0;isolation:isolate;
+}
+#wall-app[data-studio] .bottle-button {
+  position:relative;grid-column:1;grid-row:1 / 3;justify-self:stretch;align-self:stretch;
+  width:auto;padding:0;min-width:0;border-radius:var(--ds-radius-large);
+}
+#wall-app[data-studio] #tank-drawing {
+  width:94%;height:94%;max-width:none;filter:drop-shadow(0 .25rem .25rem rgb(28 45 40 / .15));
+}
+#wall-app[data-studio] .invite-stub {
+  position:relative;inset:auto;grid-area:1 / 2;justify-self:end;align-self:end;
+  min-width:0;width:92%;min-height:2.75rem;margin-bottom:var(--ds-space-100);
+}
+#wall-app[data-studio] .stub-paper {
+  width:100%;justify-content:center;align-items:center;gap:.15em;padding:.42em .46em .38em .27em;
+  font:800 clamp(1.2rem,2vw,2.05rem)/1 var(--ui-font);letter-spacing:-.055em;
+  background:linear-gradient(157deg,#ffdf74,#ffd15b 72%,#efba49);
+  transform:rotate(-8deg);transform-origin:30% 65%;
+}
+#wall-app[data-studio] .stub-paper span {font-size:.53em;letter-spacing:-.035em}
+#wall-app[data-studio] .stub-paper::after {right:7%;top:12%;bottom:12%}
+#wall-app[data-studio] .mascot-peek {
+  position:relative;inset:auto;grid-area:2 / 2;justify-self:end;align-self:end;z-index:2;
+  width:100%;max-height:100%;aspect-ratio:228/265;overflow:visible;
+}
+#wall-app[data-studio] .husky-emerge {
+  transform:rotate(-5deg);inset:0;display:flex;align-items:flex-end;justify-content:center;
+}
+#wall-app[data-studio] .hoodie-husky {max-height:100%;width:auto;height:100%;max-width:100%}
+@media (hover:hover) and (pointer:fine) {
+  #wall-app[data-studio] .invite-stub:hover .stub-paper {transform:translateY(-2px) rotate(-3deg)}
+  #wall-app[data-studio] .mascot-peek:hover .husky-emerge {transform:translateY(-3px) rotate(1deg)}
+}
+#wall-app[data-studio] .invite-stub:focus-visible .stub-paper {transform:rotate(-3deg)}
+#wall-app[data-studio] .invite-stub:active .stub-paper {transform:scale(.97) rotate(-3deg)}
+#wall-app[data-studio] .mascot-peek:focus-visible .husky-emerge {transform:rotate(1deg)}
+#wall-app[data-studio].editing .cm-anchor:not(.cm-open) {visibility:hidden}
+
+@media (max-width:700px) and (orientation:portrait) {
+  :root[data-design=ink] {
+    --shelf:calc(clamp(8.5rem,21dvh,10.5rem) + env(safe-area-inset-bottom));
+    --ink-dock-width:clamp(9.7rem,46vw,15.75rem);
+    --inspector:clamp(10rem,30dvh,17rem);
+  }
+  #wall-app[data-studio] {height:var(--editing-height,100dvh)}
+  #wall-app[data-studio] .side-rail {display:contents}
+  #wall-app[data-studio] #tool-rack {
+    grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));
+    height:var(--shelf);padding:var(--ds-space-075) var(--ds-space-050) max(var(--ds-space-075),env(safe-area-inset-bottom)) var(--ds-space-150);
+    gap:var(--ds-space-025);border-top-color:#a8a99f;
+  }
+  #wall-app[data-studio] .tool {
+    flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--ds-space-075);
+    padding:0 var(--ds-space-100);border-radius:var(--ds-radius-medium);
+    font-size:clamp(1rem,4vw,1.2rem);white-space:nowrap;
+  }
+  #wall-app[data-studio] .tool-icon {width:1.2rem;min-height:1.2rem}
+  #wall-app[data-studio] .ink-dock {
+    height:var(--shelf);width:var(--ink-dock-width);padding:var(--ds-space-050) var(--ds-space-100) max(var(--ds-space-025),env(safe-area-inset-bottom)) var(--ds-space-050);
+    grid-template-rows:2.8rem minmax(0,1fr);grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  }
+  #wall-app[data-studio] .invite-stub {margin:0;align-self:center}
+  #wall-app[data-studio] .stub-paper {font-size:clamp(1.05rem,4.25vw,1.4rem)}
+  #wall-app[data-studio] .mascot-peek {width:min(100%,5.25rem);justify-self:center}
+  #wall-app[data-studio].editing .wall-side {bottom:calc(var(--shelf) + var(--inspector))}
+  #wall-app[data-studio].editing #tool-rack {visibility:visible}
+  #wall-app[data-studio] .tool[aria-expanded=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  #wall-app[data-studio].editing .side-rail > #editor-panel {
+    position:absolute;inset:auto 0 var(--shelf) 0;width:100%;height:var(--inspector);
+    border-radius:var(--ds-radius-large) var(--ds-radius-large) 0 0;
+  }
+  #wall-app[data-studio] .wbe-tiles[aria-label="Typeface"] {display:block}
+  body.map-open #wall-app[data-studio] :is(#tool-rack,.ink-dock,.rail-top,#editor-panel) {visibility:hidden}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  :root[data-design=ink] {--rail:clamp(13.5rem,29vw,17rem);--rail-inset:.75rem}
+  #wall-app[data-studio] .side-rail {grid-template-rows:auto minmax(0,1fr) clamp(5rem,27dvh,9rem);padding-block:.4rem;gap:.35rem}
+  #wall-app[data-studio] .tool {flex-direction:row;align-items:center;justify-content:flex-start;padding:.25rem .75rem;gap:.55rem;font-size:1.16rem}
+  #wall-app[data-studio] #tool-rack {gap:.25rem}
+  #wall-app[data-studio] .bottle-button {justify-self:stretch;margin:0}
+  #wall-app[data-studio] .ink-dock {grid-template-columns:1.1fr .85fr .8fr;grid-template-rows:1fr;align-items:center}
+  #wall-app[data-studio] .bottle-button {grid-row:1}
+  #wall-app[data-studio] .invite-stub {align-self:center;margin:0}
+  #wall-app[data-studio] .stub-paper {font-size:1.2rem}
+  #wall-app[data-studio] .mascot-peek {grid-area:1/3}
+}
+[data-editor-ui=full] #comment-dialog,
+[data-editor-ui=full] .comment-form textarea {color:var(--ds-text)}
+@media (prefers-reduced-motion:reduce) {
+  #wall-app[data-studio] :is(.tool,.invite-stub .stub-paper,.husky-emerge) {transition:none}
+}
+
+#wall-app[data-studio] > .wbe-outgoing-tool {
+  position:absolute;inset:auto;z-index:19;margin:0;padding:0;max-width:none;max-height:none;
+  transform-origin:0 0;animation:none;pointer-events:none;border-radius:var(--ds-radius-large);
+}
+#wall-app[data-studio] > .wbe-outgoing-tool .wbe-options {flex:1 1 auto}

@@ -1,0 +1,295 @@
+#account-dialog.wall-tour-open {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+}
+#account-dialog.wall-tour-open::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.tour-spot {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #fffdf4;
+  border-radius: var(--ds-radius-large, 8px);
+  pointer-events: none;
+  outline: 1px solid rgb(32 31 29 / 40%);
+  box-shadow: 0 0 0 250vmax rgb(24 26 24 / 53%);
+}
+.tour-spot[data-target="none"] {
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: rgb(24 26 24 / 53%);
+}
+.tour-card {
+  --tour-stock: #fffbf1;
+  --tour-glass: #f3f5ed;
+  --tour-outline: #383730;
+  --tour-red: var(--mark, #c8102e);
+  --tour-panel: #ede9dc;
+  --tour-fast-out: cubic-bezier(.23, 1, .32, 1);
+  position: absolute;
+  box-sizing: border-box;
+  width: min(22.25rem, calc(100% - 1.25rem));
+  max-height: calc(100% - 1.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .8rem 1.15rem 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  border-radius: var(--ds-radius-xxlarge, 16px);
+  color: var(--ink);
+  background: var(--paper, #fbfaf6);
+  box-shadow: 0 12px 34px -8px rgb(25 20 13 / 32%), 0 2px 5px rgb(25 20 13 / 9%);
+  font: 400 .96rem/1.45 var(--body-font, system-ui);
+}
+.tour-card header,
+.tour-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.tour-card header { margin-bottom: .4rem; }
+.tour-card footer { margin-top: .9rem; }
+.tour-count {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--ds-text-subtle, #54544d);
+  font: 600 .79rem/1.2 var(--body-font, system-ui);
+  font-variant-numeric: tabular-nums;
+}
+.tour-count::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: .23rem;
+  border-radius: var(--ds-radius-full, 99px);
+  background: linear-gradient(to right, var(--tour-red) calc(100% * var(--tour-progress, 1)), color-mix(in srgb, var(--ink) 14%, transparent) 0);
+}
+.tour-card h2 {
+  margin: .85rem 0 .24rem;
+  color: var(--ink);
+  font: var(--display-weight, 660) clamp(1.45rem, 2.7vw, 1.65rem)/1.12 var(--ui-font, system-ui);
+  letter-spacing: -.036em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.tour-card h2:focus { outline: none; }
+.tour-card p { margin: 0; text-wrap: pretty; }
+.tour-card button {
+  min-height: 2.6rem;
+  padding: .45rem .8rem;
+  border: 0;
+  border-radius: var(--ds-radius-large, 8px);
+  background: transparent;
+  color: inherit;
+  font: 600 .9rem/1.2 var(--body-font, system-ui);
+}
+.tour-card button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tour-card .tour-skip {
+  margin-right: -.4rem;
+  min-height: 2.45rem;
+  padding-inline: .5rem;
+  color: var(--ds-text-subtle, #55564f);
+  font-size: .84rem;
+  font-weight: 500;
+}
+.tour-card .tour-team {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .1rem 0 -.25rem;
+  min-height: 2.5rem;
+  padding: .25rem .2rem .25rem 0;
+  color: var(--accent, #a52c39);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.tour-team::after {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 1.6px 1.6px 0 0;
+  transform: rotate(45deg);
+}
+.tour-card .tour-team + footer { margin-top: .35rem; }
+.tour-card .tour-team[hidden] + footer { margin-top: .9rem; }
+.tour-card .tour-back { margin-left: -.45rem; padding-inline: .55rem; }
+.tour-card .tour-back:disabled { visibility: hidden; }
+.tour-card .tour-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding-inline: 1rem;
+  background: var(--ink, #252723);
+  color: var(--paper, #fffcf5);
+}
+.tour-next::after {
+  content: "";
+  width: .43rem;
+  height: .43rem;
+  border: solid currentColor;
+  border-width: 1.7px 1.7px 0 0;
+  transform: rotate(45deg);
+}
+.tour-card[data-scene="team"] .tour-next::after {
+  width: .62rem;
+  height: .34rem;
+  border-width: 0 0 1.8px 1.8px;
+  transform: translateY(-.08rem) rotate(-45deg);
+}
+@media (hover:hover) and (pointer:fine) {
+  .tour-card :is(.tour-skip,.tour-back):hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+  .tour-card .tour-next:hover { background: color-mix(in srgb, var(--ink) 87%, var(--paper)); }
+}
+
+.tour-scene {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--ds-radius-large, 8px);
+  background: var(--tour-panel);
+  pointer-events: none;
+  user-select: none;
+}
+.tour-card[data-scene="create"] { --tour-panel: #eee2d6; }
+.tour-card[data-scene="comments"] { --tour-panel: #f1e7d2; }
+.tour-card[data-scene="ink"] { --tour-panel: #e2e9e7; }
+.tour-card[data-scene="checkin"] { --tour-panel: #f5e8d4; }
+.tour-card[data-scene="invite"] { --tour-panel: #f1eadd; }
+.tour-card[data-scene="team"] { --tour-panel: #e4e7df; }
+.tour-vignette {
+  position: relative;
+  width: min(100%, 14.8rem);
+  aspect-ratio: 248/100;
+  color: var(--tour-outline);
+}
+.tour-vignette > svg { display: block; width: 100%; height: 100%; }
+.tour-husky {
+  position: absolute;
+  left: 59%;
+  bottom: 4%;
+  width: 30.7%;
+  aspect-ratio: 228/268;
+  transform-origin: 55% 94%;
+}
+.tour-scene .hoodie-husky {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("/art/hoodie-husky.webp") no-repeat 40% 50% / 600% 100%;
+  animation: none;
+}
+.tour-card[data-scene="checkin"] .hoodie-husky { background-position-x: 100%; }
+.tour-card[data-scene="checkin"] .tour-treat { opacity: 0; }
+@media (prefers-reduced-motion:no-preference) {
+  .tour-card { animation: tour-card-in 210ms var(--tour-fast-out); }
+  .tour-spot { animation: tour-veil-in 180ms ease-out; }
+  .tour-card button { transition: background-color 140ms ease-out, transform 130ms var(--tour-fast-out); }
+  .tour-card button:active:not(:disabled) { transform: scale(.97); }
+  .tour-husky { animation: tour-husky-turn 450ms var(--tour-fast-out) both; }
+  .tour-scene .hoodie-husky { animation: tour-husky-point 720ms steps(1, end) both; }
+  .tour-card:is([data-scene="create"], [data-scene="ink"]) .tour-husky {
+    animation: tour-husky-look 740ms var(--tour-fast-out) both;
+  }
+  .tour-card[data-scene="team"] .tour-husky {
+    animation: tour-husky-join 650ms var(--tour-fast-out) both;
+  }
+  .tour-map-pin { transform-box: fill-box; transform-origin: 50% 100%; animation: tour-pin-in 520ms var(--tour-fast-out) both; }
+  .tour-tag { stroke-dasharray: 1; animation: tour-draw-tag 670ms ease-out 80ms both; }
+  .tour-reply { transform-box: fill-box; transform-origin: 100% 100%; animation: tour-reply-in 360ms var(--tour-fast-out) 100ms both; }
+  .tour-reserve { animation: tour-ink-preview 430ms ease-out 170ms both; }
+  .tour-card[data-scene="checkin"] .tour-treat { animation: tour-feed 720ms ease-in-out both; }
+  .tour-card[data-scene="checkin"] .hoodie-husky { animation: tour-snack 790ms steps(1, end) both; }
+  .tour-day-tick { animation: tour-ink-preview 180ms ease-out 600ms both; }
+  .tour-ticket-arrival { transform-box: fill-box; transform-origin: 92% 60%; animation: tour-ticket-in 480ms var(--tour-fast-out) both; }
+  .tour-bottle-far { --bottle-offset: 21px; animation: tour-pool 560ms var(--tour-fast-out) 70ms both; }
+  .tour-bottle-near { --bottle-offset: -19px; animation: tour-pool 500ms var(--tour-fast-out) 140ms both; }
+}
+@keyframes tour-card-in { from { opacity: 0; transform: translateY(5px) scale(.985); } }
+@keyframes tour-veil-in { from { opacity: 0; } }
+@keyframes tour-husky-turn {
+  from { transform: translateX(3px) rotate(3deg); }
+  56% { transform: translateY(-2px) rotate(-2deg); }
+  to { transform: none; }
+}
+@keyframes tour-husky-look {
+  0%, 100% { transform: none; }
+  38%, 64% { transform: translate(-2px, 1px) rotate(-5deg); }
+}
+@keyframes tour-husky-join {
+  0% { transform: translateX(10px) rotate(3deg); }
+  40% { transform: translate(4px, -3px) rotate(-2deg); }
+  100% { transform: none; }
+}
+@keyframes tour-husky-point {
+  0% { background-position-x: 0%; } 12% { background-position-x: 20%; }
+  28% { background-position-x: 40%; } 48% { background-position-x: 60%; }
+  68%, 100% { background-position-x: 40%; }
+}
+@keyframes tour-pin-in {
+  0% { opacity: 0; transform: translateY(-14px); }
+  60% { opacity: 1; transform: translateY(2px) scale(1.06, .91); }
+  100% { transform: none; }
+}
+@keyframes tour-draw-tag { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tour-reply-in { from { opacity: 0; transform: translateY(5px) scale(.9); } }
+@keyframes tour-ink-preview { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tour-feed {
+  0%, 20% { opacity: 1; transform: translate(0, 0); }
+  50% { opacity: 1; transform: translate(27px, -14px); }
+  83% { opacity: 1; transform: translate(52px, -10px); }
+  100% { opacity: 0; transform: translate(62px, -9px); }
+}
+@keyframes tour-snack {
+  0% { background-position-x: 20%; } 24% { background-position-x: 40%; }
+  74%, 100% { background-position-x: 100%; }
+}
+@keyframes tour-ticket-in {
+  from { opacity: .3; transform: translate(19px, 4px) rotate(9deg); }
+  70% { transform: translate(-2px) rotate(-1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tour-pool {
+  from { opacity: 0; transform: translate(var(--bottle-offset), 3px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 450px) {
+  .tour-card { padding: .55rem 1rem .85rem; }
+  .tour-vignette { width: min(100%, 13rem); }
+  .tour-card h2 { margin-top: .65rem; }
+  .tour-card footer, .tour-card .tour-team[hidden] + footer { margin-top: .7rem; }
+  .tour-card button { min-height: 2.75rem; }
+}
+@media (max-height: 470px) {
+  .tour-card { padding: .34rem .85rem .55rem; font-size: .9rem; }
+  .tour-vignette { width: min(100%, 8.8rem); }
+  .tour-card header { margin-bottom: .15rem; }
+  .tour-card h2 { margin-top: .38rem; font-size: 1.33rem; }
+  .tour-card footer, .tour-card .tour-team[hidden] + footer { margin-top: .32rem; }
+}
+@media (forced-colors: active) {
+  .tour-spot { border-color: Highlight; outline: 2px solid CanvasText; }
+  .tour-card { border: 2px solid CanvasText; }
+  .tour-card .tour-next { border: 1px solid ButtonText; }
+  .tour-vignette { forced-color-adjust: none; }
+}
+.tour-card .tour-welcome-ticket {margin:.55rem 0;padding:.45rem .65rem;background:#f6e9c5;border-radius:.4rem;color:#3c3321;font-size:.87rem;line-height:1.35}

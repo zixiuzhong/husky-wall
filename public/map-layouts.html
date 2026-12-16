@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>地图排版 · Husky Wall</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/dock-review.css"></head>
+<body><main><header>
+  <div class="review-title"><img src="/art/neu-monogram.svg" width="24" height="28" alt=""><h1>地图排版</h1></div>
+  <nav><a id="full" href="/?mapLayout=rail" target="_blank" rel="noopener">全屏打开</a></nav>
+  <div class="controls"><div class="segments" role="group" aria-label="选择地图排版">
+    <button type="button" data-layout="rail" aria-pressed="true"><b>A</b> 工具下方</button>
+    <button type="button" data-layout="split" aria-pressed="false"><b>B</b> 工具旁边</button>
+    <button type="button" data-layout="strip" aria-pressed="false"><b>C</b> 墙下横栏</button>
+  </div></div>
+</header><iframe id="map-preview" title="校园墙地图排版预览" src="/?mapLayout=rail"></iframe></main>
+<script type="module">
+  const frame=document.getElementById('map-preview'), full=document.getElementById('full');
+  const options=[...document.querySelectorAll('[data-layout]')];
+  function show(layout) {
+    const next=options.find(button=>button.dataset.layout===layout) || options[0];
+    options.forEach(button=>button.setAttribute('aria-pressed',String(button===next)));
+    const url='/?mapLayout='+next.dataset.layout;
+    if (frame.getAttribute('src')!==url) frame.src=url;
+    full.href=url;
+  }
+  options.forEach(button=>button.onclick=()=>{location.hash=button.dataset.layout;});
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+</script></body></html>

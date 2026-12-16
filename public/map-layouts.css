@@ -1,0 +1,126 @@
+#wall-app[data-map-layout] .map-slot {
+  position:relative;grid-area:campus;min-width:0;min-height:0;isolation:isolate;
+  border-block:1px solid #d3d4c8;color:#354039;background:#f5f5ed;
+}
+#wall-app[data-map-layout] .map-slot .cm-anchor {
+  position:absolute;inset:.4rem .55rem 1.55rem;width:auto;height:auto;transform:none;
+}
+#wall-app[data-map-layout] .map-slot .map-dock {clip-path:none;inset:0 0 -1.5rem;height:auto}
+#wall-app[data-map-layout] .map-slot:has(:focus-visible) {outline:2px solid #34598f;outline-offset:2px}
+#wall-app[data-map-layout] .map-caption {position:absolute;inset:auto .4rem .28rem;text-align:center;pointer-events:none;font:620 .81rem/1.25 var(--body-font)}
+#wall-app[data-map-layout] .map-slot .cm-label {display:none}
+body.map-open #wall-app[data-map-layout] .map-slot {visibility:hidden}
+#wall-app[data-map-layout=rail] .map-slot {
+  border:1px solid #c9cdbf;border-radius:var(--ds-radius-large);background:#f1f3e9;
+}
+/* Keep the caption, corners and model in the same click and drag target. The
+   expanded model is reparented outside the slot and keeps its own viewport. */
+#wall-app[data-map-layout=rail] .map-slot .cm-anchor,
+#wall-app[data-map-layout=rail] .map-slot .map-dock {inset:0;width:100%;height:100%}
+#wall-app[data-map-layout=rail] .map-slot .cm-selector {
+  position:absolute;inset:.45rem .65rem 1.65rem;width:auto;height:auto;
+}
+#wall-app[data-map-layout=rail] .map-slot .map-caption {
+  bottom:.38rem;font-size:.86rem;font-weight:640;line-height:1.25;
+}
+@media(hover:hover) and (pointer:fine) {
+  #wall-app[data-map-layout=rail] .map-slot:hover {border-color:#87947c}
+}
+@media(min-width:701px), (orientation:landscape) {
+  #wall-app[data-map-layout=rail] .side-rail {
+    grid-template-areas:"identity" "." "tools" "campus" "." "ink";
+    grid-template-rows:auto minmax(0,.46fr) clamp(3.2rem,8.6dvh,5rem) clamp(5rem,min(21dvh,var(--rail) * .58),13rem) minmax(0,.54fr) auto;
+    row-gap:clamp(.35rem,1.15dvh,.8rem);
+  }
+  #wall-app[data-map-layout=rail][data-dock=tuck] {
+    --dock-width:min(100%,39dvh,21rem);
+  }
+  #wall-app[data-map-layout=rail] #tool-rack {
+    grid-template:1fr / repeat(3,minmax(0,1fr));gap:clamp(.3rem,.55vw,.6rem);
+  }
+  #wall-app[data-map-layout=rail] .tool {
+    align-items:center;justify-content:center;gap:.28rem;padding:.25rem;text-align:center;line-height:1.1;
+    font-size:clamp(.88rem,1.05vw,1.08rem);
+  }
+  #wall-app[data-map-layout=rail] .tool-icon {height:1.5rem;max-height:none}
+  #wall-app[data-map-layout=split] .side-rail {
+    grid-template-areas:"identity identity" "tools campus" "ink ink";
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;column-gap:.45rem;
+  }
+  #wall-app[data-map-layout=split] .tool {flex-direction:row;justify-content:flex-start;padding:.4rem;gap:.32rem;font-size:clamp(.9rem,1.08vw,1.25rem)}
+  #wall-app[data-map-layout=split] #tool-rack {max-height:15rem;align-self:center;height:100%}
+  #wall-app[data-map-layout=split] .map-slot {height:100%;max-height:15rem;align-self:center;border:1px solid #d3d4c8;border-radius:var(--ds-radius-large)}
+  #wall-app[data-map-layout=split] .map-slot .cm-anchor {inset:18% .2rem 30%}
+  #wall-app[data-map-layout=split] .map-slot .map-caption {bottom:12%}
+  #wall-app[data-map-layout=split] .map-slot .map-dock {inset:-35% 0 -40%}
+  #wall-app[data-map-layout].editing .side-rail {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"identity" "tools" "ink"}
+  #wall-app[data-map-layout].editing .side-rail .map-slot {display:none}
+}
+#wall-app[data-map-layout=strip] {--map-strip:3.45rem}
+#wall-app[data-map-layout=strip] > .map-slot {
+  position:absolute;inset:auto var(--rail) 0 0;height:var(--map-strip);border-bottom:0;background:#f5f5ed;
+}
+#wall-app[data-map-layout=strip] > .map-slot .cm-anchor {width:min(8.4rem,40%);inset:.12rem auto .12rem .5rem}
+#wall-app[data-map-layout=strip] > .map-slot .map-caption {inset:50% auto auto min(8.9rem,42%);transform:translateY(-50%)}
+#wall-app[data-map-layout=strip] > .map-slot .map-dock {inset:0 -6.45rem 0 0;width:auto}
+#wall-app[data-map-layout=strip] .wall-side {bottom:var(--map-strip)}
+#wall-app[data-map-layout=strip].editing > .map-slot {visibility:hidden}
+#wall-app[data-map-layout=strip].editing .wall-side {bottom:0}
+@media(max-width:700px) and (orientation:portrait) {
+  #wall-app[data-map-layout=strip] .wall-side {bottom:calc(var(--shelf) + var(--map-strip))}
+  #wall-app[data-map-layout=strip] > .map-slot {inset:auto 0 var(--shelf)}
+  #wall-app[data-map-layout=strip].editing .wall-side {bottom:calc(var(--shelf) + var(--inspector))}
+  #wall-app:is([data-map-layout=rail],[data-map-layout=split]) .map-slot {
+    position:absolute;z-index:2;bottom:max(.45rem,env(safe-area-inset-bottom));right:calc(var(--ink-dock-width) + .35rem);
+    border:1px solid #bdc3b8;border-radius:.45rem;
+  }
+  #wall-app[data-map-layout=rail] {
+    --mini-map-height:clamp(3.15rem,8.6dvh,4.6rem);
+    --shelf-bottom:max(.45rem,env(safe-area-inset-bottom));
+  }
+  #wall-app[data-map-layout=rail] #tool-rack {
+    grid-template:minmax(2.75rem,1fr) var(--mini-map-height) / repeat(3,minmax(0,1fr));
+    gap:.34rem .2rem;padding:.4rem .35rem var(--shelf-bottom) .5rem;
+  }
+  #wall-app[data-map-layout=rail] .tool {
+    align-items:center;justify-content:center;flex-direction:column;padding:.15rem;gap:.2rem;
+    text-align:center;white-space:normal;font-size:clamp(.78rem,3.15vw,.94rem);line-height:1.05;
+  }
+  #wall-app[data-map-layout=rail] .tool-icon {height:1.15rem;min-height:0;flex:none}
+  #wall-app[data-map-layout=rail] .map-slot {
+    left:.5rem;bottom:var(--shelf-bottom);height:var(--mini-map-height);
+    border-radius:var(--ds-radius-medium);
+  }
+  #wall-app[data-map-layout=rail] .map-slot .cm-selector {inset:.2rem 44% .22rem .35rem}
+  #wall-app[data-map-layout=rail] .map-slot .map-caption {
+    inset:50% .2rem auto 57%;transform:translateY(-50%);
+    font-size:clamp(.74rem,3vw,.86rem);line-height:1.15;white-space:normal;
+  }
+  #wall-app[data-map-layout=rail].editing #tool-rack {grid-template:repeat(3,minmax(0,1fr)) / 1fr}
+  #wall-app[data-map-layout=rail].editing .tool {flex-direction:row;justify-content:flex-start;padding-inline:.55rem;gap:.48rem}
+  #wall-app[data-map-layout=split] #tool-rack {padding-right:calc((100vw - var(--ink-dock-width))*.4)}
+  #wall-app[data-map-layout=split] .tool {padding:.16rem;gap:.18rem;font-size:.82rem}
+  #wall-app[data-map-layout=split] .tool-icon {width:1rem}
+  #wall-app[data-map-layout=split] .map-slot {width:calc((100% - var(--ink-dock-width))*.38 - .3rem);height:calc(var(--shelf) - 1rem)}
+  #wall-app:is([data-map-layout=split],[data-map-layout=strip]) .map-slot .cm-anchor {inset:.12rem .12rem 1.25rem}
+  #wall-app[data-map-layout] .map-caption {font-size:.72rem;line-height:1.1}
+  #wall-app[data-map-layout].editing .side-rail .map-slot {visibility:hidden}
+}
+@media(max-height:550px) and (orientation:landscape) {
+  #wall-app:is([data-map-layout=rail],[data-map-layout=split]) .side-rail {row-gap:.3rem}
+  #wall-app[data-map-layout=rail]:not(.editing) .side-rail {
+    grid-template-rows:auto minmax(0,.4fr) 2.85rem clamp(2.8rem,14.5dvh,4.65rem) minmax(0,.6fr) auto;
+  }
+  #wall-app[data-map-layout=rail] .tool {flex-direction:column;gap:.08rem;font-size:.8rem}
+  #wall-app[data-map-layout=rail] .tool-icon {height:1.2rem;min-height:0}
+  #wall-app[data-map-layout=rail] .map-slot .cm-selector {inset:.12rem 41% .12rem .2rem}
+  #wall-app[data-map-layout=rail] .map-slot .map-caption {inset:50% .2rem auto 60%;transform:translateY(-50%);font-size:.78rem}
+}
+@media(max-width:700px) and (orientation:portrait) {
+  #wall-app[data-map-layout=split] .map-caption {line-height:1.2;white-space:nowrap}
+  #wall-app[data-map-layout=split] .map-caption {bottom:.75rem;text-transform:capitalize}
+  #wall-app[data-map-layout=split] .map-caption span {display:none}
+  #wall-app[data-map-layout=split] .map-slot .cm-anchor {inset:.45rem .18rem 2.15rem}
+  #wall-app[data-map-layout=split] .map-slot .map-dock {inset:-.4rem -.18rem -2.15rem;width:auto}
+}

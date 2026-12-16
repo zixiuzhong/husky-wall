@@ -1,0 +1,279 @@
+.cm-anchor {
+  --plate-top: #fcfcf7;
+  --plate-side: #c5d2cb;
+  --plate-line: #94a69a;
+  --plate-rule: 9;
+  --road: #d4cfba;
+  --lawn: #e0efca;
+  --context-roof: #eeeee7;
+  --context-light: #dfe2d9;
+  --context-dark: #d1d6c9;
+  --roof: #dbf99a;
+  --light: #bedc80;
+  --dark: #a7ca72;
+  --outline: #b9d685;
+  --outline-width: 1.1;
+  --active: #ffd1be;
+  --active-line: #a5243e;
+  --label: #2442a1;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: .4%;
+  width: 43%;
+  height: 31%;
+  transform: translateX(-50%);
+  transition: width .38s cubic-bezier(.22,.76,.22,1), height .38s cubic-bezier(.22,.76,.22,1), bottom .38s ease;
+  pointer-events: none;
+}
+.cm-anchor.cm-open { z-index: 12; width: 88%; height: 72%; bottom: 3%; }
+@media (max-width: 650px) {
+  .cm-anchor.cm-open { width: 96%; height: 74%; bottom: 4%; }
+}
+.cm-selector, .cm-figure { display: block; width: 100%; height: 100%; outline: none; }
+.cm-selector { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cm-figure { overflow: visible; transform-origin:0 0; transform-box:border-box; }
+.cm-anchor .map-dock {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  transform: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+  clip-path: polygon(1% 18%, 32% 0, 72% 0, 99% 24%, 99% 74%, 58% 100%, 32% 100%, 1% 70%);
+}
+.cm-anchor .map-dock > * { display: none; }
+.cm-anchor.cm-open .map-dock { visibility: hidden; pointer-events: none; }
+:is(.cm-open,[data-design=press]) .cm-label:not([hidden]) { pointer-events: auto; cursor: pointer; }
+.cm-open .cm-selector { pointer-events: auto; cursor: grab; }
+.cm-open .cm-building :is(.cm-side,.cm-roof) { pointer-events: visiblePainted; cursor: pointer; }
+.cm-open .cm-perimeter-hit { pointer-events: stroke; cursor: pointer; }
+.cm-open .cm-plinth .cm-side { pointer-events: visiblePainted; cursor: pointer; }
+.cm-turning .map-dock, .cm-turning .cm-selector, .cm-turning .cm-selector * { cursor: grabbing !important; }
+.cm-context-building, .cm-ground, .cm-lawns, .cm-streets, .cm-label, .cm-perimeter { pointer-events: none; }
+.cm-lawns { fill: var(--lawn); }
+.cm-plinth .cm-side { fill: var(--plate-side); }
+.cm-ground { fill: var(--plate-top); }
+.cm-perimeter { fill: none; stroke: var(--plate-line); stroke-width: var(--plate-rule); stroke-linejoin: round; }
+.cm-perimeter-hit { fill: none; stroke: transparent; stroke-width: 20; }
+.cm-streets { fill: none; stroke: var(--road); stroke-width: 2; stroke-linecap: round; }
+.cm-context-building .cm-roof { fill: var(--context-roof); }
+.cm-context-building .cm-side-light { fill: var(--context-light); }
+.cm-context-building .cm-side-dark { fill: var(--context-dark); }
+.cm-building[data-family=academic] { --roof: #b9dce9; --light: #a3ccdc; --dark: #8db7c7; --outline: #7198a9; }
+.cm-building[data-family=creative] { --roof: #f5b7a4; --light: #eaa68d; --dark: #d48c78; --outline: #ae7565; }
+.cm-building[data-family=residential] { --roof: #c5e4bf; --light: #a9d2a7; --dark: #8eb690; --outline: #799a79; }
+.cm-building[data-family=community] { --roof: #f0d99b; --light: #e6c980; --dark: #c9ac70; --outline: #a88f66; }
+.cm-building .cm-roof { fill: var(--roof); stroke: var(--outline); stroke-width: var(--outline-width); stroke-linejoin: round; }
+.cm-building .cm-side-light { fill: var(--light); }
+.cm-building .cm-side-dark { fill: var(--dark); }
+:is(.cm-anchor:not(.cm-open) .cm-building.is-current, .cm-open .cm-building.is-highlighted) .cm-roof { fill: var(--active); stroke: var(--active-line); stroke-width: 3; }
+:is(.cm-anchor:not(.cm-open) .cm-building.is-current, .cm-open .cm-building.is-highlighted) .cm-side { stroke: var(--active-line); stroke-width: .9; }
+:is(.cm-anchor:not(.cm-open) .cm-building.is-current, .cm-open .cm-building.is-highlighted) .cm-side-light { fill: var(--active-light, #eea59b); }
+:is(.cm-anchor:not(.cm-open) .cm-building.is-current, .cm-open .cm-building.is-highlighted) .cm-side-dark { fill: var(--active-dark, #d88880); }
+.cm-plinth.is-highlighted .cm-perimeter, .cm-anchor:has(.map-dock:focus-visible) .cm-perimeter { stroke: var(--active-line); }
+.cm-anchor.cm-building-wall:not(.cm-open) .cm-building:not(.is-current) { opacity: .13; }
+.cm-anchor.cm-building-wall:not(.cm-open) .cm-context-building { opacity: .13; }
+.cm-label {
+  position: absolute;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  max-width: min(245px, 93%);
+  width: max-content;
+  padding: .22rem .5rem .32rem;
+  border-radius: .24rem;
+  background: #fffef8f5;
+  box-shadow: 0 1px 1px #263d371c;
+  text-align: center;
+  color: #202c29;
+  font: 500 clamp(.72rem,1.45vmin,.9rem)/1.16 "DM Sans",Arial,sans-serif;
+}
+.cm-label[hidden], .cm-label > [hidden] { display: none; }
+.cm-label strong { font-size: 1.07em; font-weight: 720; }
+.cm-label > span { margin-top: .1em; color: #41514b; font-size: .91em; }
+
+[data-design=sketch] .cm-ground { fill-opacity: .67; }
+[data-design=sketch] .cm-perimeter { opacity: .62; }
+[data-design=sketch] .cm-plinth .cm-side { opacity: .63; }
+[data-design=sketch] .cm-streets { opacity: .34; }
+[data-design=sketch] .cm-context-building { opacity: .43; }
+[data-design=sketch] .cm-building .cm-roof { fill-opacity: .9; }
+[data-design=plan] .cm-anchor {
+  --plate-top: #f6faf9; --plate-side: #ccd9db; --plate-line: #9ab2c1; --plate-rule: 2;
+  --road: #bdcbd0; --lawn: #dfefdb; --context-roof: #ebf2ef; --context-light: #dae4e3; --context-dark: #c6d6d9;
+  --outline-width: 1.45;
+}
+[data-design=plan] .cm-streets { stroke-dasharray: 6 2; }
+[data-design=plan] .cm-context-building .cm-roof { stroke: #b3c3c9; stroke-width: .75; }
+[data-design=ink] .cm-anchor {
+  --plate-top: #fffdf0; --plate-side: #b8beab; --plate-line: #838c74; --plate-rule: 3;
+  --road: #c6c8b4; --lawn: #e6ecd7;
+  --context-roof: #e9ebde; --context-light: #d0d5c3; --context-dark: #bac2ab;
+  --outline-width: 1.55;
+  --active-line: #344981;
+}
+[data-design=ink] .cm-building[data-family] {
+  --active: var(--roof); --active-light: var(--light); --active-dark: var(--dark);
+}
+[data-design=ink] .cm-building .cm-roof { stroke-linejoin: bevel; }
+@media (prefers-reduced-motion: reduce) { .cm-anchor { transition: none; } }
+
+/* The atlas is printed with a blue key plate and a magenta spot plate.
+   Facade bands follow the projection; the same two inks screen the lawns. */
+[data-design=press] .cm-anchor {
+  --atlas-blue: var(--ds-text-accent-blue);
+  --atlas-pink: var(--ds-icon-accent-magenta);
+  --atlas-paper: var(--ds-surface);
+  --atlas-rule: color-mix(in srgb, var(--atlas-blue) 74%, var(--atlas-paper));
+  --plate-top: color-mix(in srgb, var(--atlas-paper) 94%, var(--atlas-pink));
+  --plate-side: color-mix(in srgb, var(--atlas-pink) 66%, var(--atlas-paper));
+  --plate-line: var(--atlas-blue);
+  --plate-rule: 1.35;
+  --road: color-mix(in srgb, var(--atlas-blue) 52%, var(--atlas-paper));
+  --lawn: color-mix(in srgb, var(--atlas-pink) 16%, var(--atlas-paper));
+  --context-roof: color-mix(in srgb, var(--atlas-blue) 8%, var(--atlas-paper));
+  --context-light: color-mix(in srgb, var(--atlas-blue) 28%, var(--atlas-paper));
+  --context-dark: color-mix(in srgb, var(--atlas-blue) 46%, var(--atlas-paper));
+  --outline-width: 1.6;
+  --active: var(--ds-background-selected-bold);
+  --active-line: var(--ds-text-selected);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  transition: none;
+}
+[data-design=press] .cm-anchor .map-dock { display: none; }
+[data-design=press] .cm-anchor { container-type: inline-size; }
+[data-design=press] .cm-selector {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(10rem,22%,14.5rem);
+  grid-template-rows: minmax(0,1fr);
+  align-items: stretch;
+  pointer-events: auto;
+  touch-action: auto;
+}
+[data-design=press] .cm-figure {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none;
+  cursor: grab;
+}
+[data-design=press] .cm-building :is(.cm-side,.cm-roof),
+[data-design=press] .cm-plinth .cm-side { pointer-events: visiblePainted; cursor: pointer; }
+[data-design=press] .cm-perimeter-hit { pointer-events: stroke; cursor: pointer; }
+
+[data-design=press] .cm-figure .cm-plinth .cm-side {
+  stroke: var(--atlas-blue);
+  stroke-width: .85;
+  stroke-linejoin: round;
+}
+[data-design=press] .cm-plinth .cm-side-dark {
+  fill: color-mix(in srgb, var(--atlas-blue) 40%, var(--atlas-pink));
+}
+[data-design=press] .cm-figure .cm-roof,
+[data-design=press] .cm-figure .cm-side {
+  stroke: var(--atlas-rule);
+  stroke-width: .85;
+  stroke-linejoin: round;
+}
+[data-design=press] .cm-building[data-family] {
+  --roof: color-mix(in srgb, var(--atlas-blue) 21%, var(--atlas-paper));
+  --light: color-mix(in srgb, var(--atlas-blue) 52%, var(--atlas-paper));
+  --dark: var(--atlas-blue);
+}
+[data-design=press] .cm-building:is([data-family=creative],[data-family=residential]) {
+  --roof: color-mix(in srgb, var(--atlas-pink) 35%, var(--atlas-paper));
+  --light: color-mix(in srgb, var(--atlas-pink) 79%, var(--atlas-paper));
+  --dark: color-mix(in srgb, var(--atlas-blue) 42%, var(--atlas-pink));
+}
+[data-design=press] .cm-building[data-family=community] {
+  --roof: color-mix(in srgb, var(--atlas-blue) 39%, var(--atlas-paper));
+}
+[data-design=press] .cm-figure .cm-building .cm-roof {
+  stroke: var(--atlas-blue);
+  stroke-width: var(--outline-width);
+}
+[data-design=press] .cm-figure .cm-windows {
+  fill: none;
+  stroke: var(--atlas-paper);
+  stroke-width: .7;
+  opacity: .65;
+  pointer-events: none;
+}
+[data-design=press] .cm-screen,
+[data-design=press] .cm-annotation { pointer-events: none; }
+[data-design=press] .cm-screen-dot { fill: var(--atlas-pink); }
+[data-design=press] .cm-figure .cm-streets { stroke-width: 1.75; }
+[data-design=press] .cm-annotation { color: var(--ds-text-accent-blue-bolder); }
+[data-design=press] .cm-annotation path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+[data-design=press] .cm-annotation circle {
+  fill: var(--atlas-pink);
+  stroke: var(--atlas-paper);
+  stroke-width: 1.4;
+}
+[data-design=press] .cm-annotation text {
+  fill: currentColor;
+  stroke: var(--atlas-paper);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-family: var(--ds-font-family-code);
+  font-weight: var(--ds-font-weight-medium);
+  font-size: 17px;
+}
+[data-design=press] #wall-app:is([data-populated=true],.editing) .cm-anchor:not(.cm-open),
+[data-design=press] .cm-anchor.cm-building-wall:not(.cm-open),
+[data-design=press] .cm-anchor:is(.cm-open,.cm-building-wall,:has(.cm-label:not([hidden]))) .cm-annotation { display: none; }
+[data-design=press] .cm-building-wall:not(.cm-open) .cm-building:not(.is-current,.is-highlighted) { opacity: .8; }
+[data-design=press] .cm-building-wall:not(.cm-open) .cm-context-building { opacity: .6; }
+[data-design=press] .cm-figure .cm-building:is(.is-highlighted,.is-current) .cm-roof {
+  fill: var(--ds-background-selected-bold);
+  stroke: var(--ds-text-selected);
+  stroke-width: 3.5;
+}
+[data-design=press] .cm-figure .cm-building:is(.is-highlighted,.is-current) .cm-side {
+  fill: var(--ds-text-accent-blue-bolder);
+  stroke: var(--ds-text-selected);
+}
+
+.cm-accessible-options {position:absolute;top:50%;left:50%;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cm-selector:focus-visible {outline:none}
+[data-design=press] .cm-selector {display:block;touch-action:none}
+[data-design=press] .cm-anchor:not(.cm-open) .map-dock {display:block}
+body.map-open #wall-app > .cm-anchor.cm-open {position:absolute;z-index:40;inset:10% 6% 9%;width:auto;max-width:76rem;height:auto;margin:auto;transform:none}
+/* The SVG animates between the dock and this frame after layout. */
+#wall-app[data-studio] .cm-anchor {transition:none}
+body.map-open #wall-app[data-studio] > .cm-anchor.cm-open {
+  inset: auto 14% 4%;
+  height: 58%;
+}
+@media (max-width:700px) and (orientation:portrait) {
+  body.map-open #wall-app[data-studio] > .cm-anchor.cm-open {
+    inset: 16% 2% 16%;
+    height: auto;
+  }
+}
+body.map-open #wall-app > .cm-anchor.cm-open .cm-selector {display:block;width:100%;height:100%;pointer-events:auto}

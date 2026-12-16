@@ -1,0 +1,321 @@
+/* The material is behind the permanent marks and outside the active editing layer. */
+#wall-app {
+  --surface-base: #f1eadd;
+  --surface-grain: 305px auto;
+  --surface-tint: rgb(255 248 232 / .035);
+  --surface-image: none;
+}
+#wall-app .wall-canvas {
+  background: var(--surface-base);
+  transition: background-color 280ms ease, filter var(--speed) ease, opacity var(--speed) ease;
+}
+#wall-app .wall-canvas::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--sheet-bleed-y, 50vh)) calc(-1 * var(--sheet-bleed-x, 50vw));
+  pointer-events: none;
+  background-color: var(--surface-base);
+  background-image: linear-gradient(var(--surface-tint), var(--surface-tint)), var(--surface-image);
+  background-position: 0 0;
+  background-size: auto, var(--surface-grain);
+  background-repeat: repeat;
+  transition: opacity 280ms ease;
+}
+
+/* Warm, unruled rag paper for the main board, including its first server-rendered frame. */
+#wall-app:is(:not([data-wall]), [data-wall="main"]) .wall-canvas::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='216' height='216' viewBox='0 0 216 216'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56 .71' numOctaves='3' seed='24' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .26 0 0 0 0 .20 0 0 0 0 .12 .07 .07 .06 0 -.034'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23p)' d='M0 0h216v216H0z'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 22% 11%, #fffcf3 0%, transparent 58%),
+    radial-gradient(ellipse at 87% 84%, #eae3d7 0%, transparent 62%),
+    linear-gradient(111deg, #f1ebdf, #f7f3e9 58%, #f0e9de);
+  background-size: 150px 150px, cover, cover, cover;
+  background-position: top left, center, center, center;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+#wall-app[data-wall="snell"] {
+  --surface-base: #3e6569;
+  --surface-image: url("/art/walls/snell.webp");
+}
+#wall-app[data-wall="exp"] {
+  --surface-base: #cdc8bc;
+  --surface-image: url("/art/walls/exp.webp");
+}
+#wall-app[data-wall="isec"] {
+  --surface-base: #ba9f7c;
+  --surface-image: url("/art/walls/isec.webp");
+}
+#wall-app[data-wall="ryder"] {
+  --wall-monogram-ink: #171b18;
+  --surface-base: #be7e68;
+  --surface-image: url("/art/walls/ryder.webp");
+  --surface-grain: clamp(380px, 44vw, 545px) auto;
+}
+#wall-app[data-wall="iv"] {
+  --surface-base: #8ab2a2;
+  --surface-image: url("/art/walls/iv.webp");
+}
+#wall-app[data-wall="east-village"] {
+  --surface-base: #d0a377;
+  --surface-image: url("/art/walls/east-village.webp");
+}
+#wall-app[data-wall="west-village"] {
+  --surface-base: #bd9f78;
+  --surface-image: url("/art/walls/west-village.webp");
+  --surface-grain: clamp(380px, 44vw, 545px) auto;
+}
+#wall-app[data-wall="stetson-speare"] {
+  --surface-base: #a9a79b;
+  --surface-image: url("/art/walls/stetson-speare.webp");
+}
+#wall-app[data-wall="csc"] {
+  --surface-base: #d1b695;
+  --surface-image: url("/art/walls/csc.webp");
+}
+#wall-app[data-wall="engineering"] {
+  --surface-base: #c1c0b7;
+  --surface-image: url("/art/walls/engineering.webp");
+}
+#wall-app[data-wall="richards"] {
+  --surface-base: #d4cebf;
+  --surface-image: url("/art/walls/richards.webp");
+  --surface-grain: clamp(380px, 44vw, 545px) auto;
+}
+#wall-app[data-wall="marino"] {
+  --surface-base: #cba270;
+  --surface-image: url("/art/walls/marino.webp");
+}
+#wall-app[data-wall="ell"] {
+  --surface-base: #95585c;
+  --surface-image: url("/art/walls/ell.webp");
+}
+#wall-app[data-wall="shillman"] {
+  --surface-base: #989073;
+  --surface-image: url("/art/walls/shillman.webp");
+}
+#wall-app[data-wall="dodge"] {
+  --surface-base: #d7cbbc;
+  --surface-image: url("/art/walls/dodge.webp");
+}
+
+/* Two screen-print inks. A wall can override either color alongside its --surface-base. */
+#wall-app {
+  --wall-title-ink: #20241f;
+  --wall-monogram-ink: #c8102e;
+}
+@supports (color: color(from red srgb-linear calc(r * .2126) g b)) {
+  #wall-app {
+    --surface-luminance: (r * .2126 + g * .7152 + b * .0722);
+    --reverse-type: clamp(0, calc((.205 - var(--surface-luminance)) * 10000), 1);
+    --reverse-n: clamp(0, calc((.380 - var(--surface-luminance)) * 10000), 1);
+    --wall-title-ink: color(from var(--surface-base) srgb-linear
+      calc(.014444 + .985556 * var(--reverse-type))
+      calc(.017642 + .929665 * var(--reverse-type))
+      calc(.013702 + .841291 * var(--reverse-type)));
+    --wall-monogram-ink: color(from var(--surface-base) srgb-linear
+      calc(.577580 + .422420 * var(--reverse-n))
+      calc(.005182 + .994818 * var(--reverse-n))
+      calc(.027321 + .972679 * var(--reverse-n)));
+  }
+}
+#wall-app .wall-sign {
+  /* The official path occupies y=4..28.6 in its 32-unit square. These
+     dimensions register the visible N with the two printed lines of type. */
+  --monogram-size: 2.224em;
+  --monogram-top: -.133em;
+  font-size: clamp(26px, 2.65vw, 48px);
+  column-gap: .4em;
+  color: var(--wall-title-ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+html[data-design="ink"][data-lettering="journal"] #wall-app .wall-sign {
+  --monogram-size: 2.238em;
+  --monogram-top: -.125em;
+}
+html[data-design="plan"] #wall-app .wall-sign {
+  --monogram-size: 2.253em;
+  --monogram-top: -.15em;
+}
+html[data-design="sketch"] #wall-app .wall-sign {
+  --monogram-size: 2.278em;
+  --monogram-top: -.273em;
+}
+#wall-app .wall-sign h1 {
+  color: inherit;
+  font-size: 1em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  opacity: .94;
+  -webkit-mask: url("/art/ink-grain.png") left top / 93px 93px repeat;
+  mask: url("/art/ink-grain.png") left top / 93px 93px repeat;
+}
+#wall-app .wall-sign h1 span:first-child {
+  font-size: .82em;
+  line-height: 1.08;
+  letter-spacing: inherit;
+  margin: 0 0 .122em;
+}
+#wall-app .wall-sign :is(h1, #board-building) {
+  pointer-events: auto;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#wall-app .wall-sign .n-mark {
+  display: block;
+  width: var(--monogram-size);
+  aspect-ratio: 1;
+  margin-top: var(--monogram-top);
+  opacity: .95;
+}
+#wall-app .n-mark img { display: block; width: 100%; height: auto; }
+@supports (mask-image: url("/art/neu-monogram.svg")) or (-webkit-mask-image: url("/art/neu-monogram.svg")) {
+  #wall-app .wall-sign .n-mark {
+    position: relative;
+    -webkit-mask: url("/art/neu-monogram.svg") center / contain no-repeat;
+    mask: url("/art/neu-monogram.svg") center / contain no-repeat;
+  }
+  #wall-app .wall-sign .n-mark::before {
+    content: "";
+    position:absolute;
+    inset:0;
+    background-color: var(--wall-monogram-ink);
+    -webkit-mask: url("/art/ink-grain.png") left top / 93px 93px repeat;
+    mask: url("/art/ink-grain.png") left top / 93px 93px repeat;
+  }
+  #wall-app .n-mark img { visibility: hidden; }
+}
+#wall-app .wall-sign .board-meta { margin-top: .7em; color: inherit; }
+#wall-app #board-building { border-color: color-mix(in srgb, currentColor 53%, transparent); }
+#wall-app #board-home { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+#wall-app #board-home:hover { text-decoration-thickness: 2px; }
+#wall-app #board-home:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 700px) and (orientation: portrait) {
+  #wall-app .wall-sign { font-size: clamp(21px, 5.35vw, 31px); }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  #wall-app .wall-sign { font-size: 23px; }
+}
+#wall-app[data-wall]:not([data-wall="main"]) .cm-ground { fill-opacity: .97; }
+#wall-app[data-wall]:not([data-wall="main"]) .cm-figure {
+  filter: drop-shadow(0 .9px .7px rgb(255 254 246 / .8)) drop-shadow(0 2px 2.5px rgb(30 28 24 / .39));
+}
+
+
+/* The two fine edges follow the mark's own alpha. The underlying wall remains visible. */
+#wall-app :is(.wbe-text-face, .wbe-draw-face) {
+  filter: drop-shadow(-.55px -.45px .25px rgb(255 254 246 / .96)) drop-shadow(.6px .6px .27px rgb(26 25 22 / .86));
+}
+
+/* Aerosol grains and paint runs sit flat on the surface. */
+#wall-app .wbe-draw-face.wbe-paint {filter:none}
+
+/* For text, choose the edge from the actual ink luminance, including custom ink colors. */
+@supports (color: color(from currentColor srgb-linear round(up, calc(.179 - r * .2126), 1) g b)) and (paint-order: stroke fill) {
+  #wall-app .wbe-text-face {
+    --edge-channel: clamp(0, round(up, calc(.179 - r * .2126 - g * .7152 - b * .0722), 1), 1);
+    --mark-edge: color(from currentColor srgb-linear var(--edge-channel) var(--edge-channel) var(--edge-channel));
+    -webkit-text-stroke: clamp(.8px, .062em, 2.6px) var(--mark-edge);
+    paint-order: stroke fill;
+    filter: none;
+  }
+}
+/* A photo needs a continuous keyline, especially against the mortar on a small display.
+   The shadow is applied to the ink glyphs; the rest of the post stays transparent. */
+#wall-app[data-wall]:where(:not([data-wall="main"])) .wbe-text-face {
+  --glyph-edge: #20211d;
+  --glyph-stroke: clamp(1.8px, .095em, 4.3px);
+  --glyph-step: clamp(.65px, .026em, 1.1px);
+  --glyph-softness: clamp(.65px, .043em, 1.75px);
+  -webkit-text-stroke: var(--glyph-stroke) var(--glyph-edge);
+  paint-order: stroke fill;
+  text-shadow:
+    var(--glyph-step) 0 .3px var(--glyph-edge),
+    calc(-1 * var(--glyph-step)) 0 .3px var(--glyph-edge),
+    0 var(--glyph-step) .3px var(--glyph-edge),
+    0 calc(-1 * var(--glyph-step)) .3px var(--glyph-edge),
+    0 0 var(--glyph-softness) var(--glyph-edge) !important;
+  filter: drop-shadow(0 0 .6px rgb(255 254 246 / .78));
+}
+@supports (color: color(from red srgb-linear calc(r * .2126) g b)) {
+  #wall-app[data-wall]:where(:not([data-wall="main"])) .wbe-text-face {
+    --glyph-channel: clamp(.009, calc((.179 - r * .2126 - g * .7152 - b * .0722) * 1000), .97);
+    --glyph-edge: color(from currentColor srgb-linear var(--glyph-channel) var(--glyph-channel) var(--glyph-channel));
+    filter: none;
+  }
+}
+#wall-app[data-wall="ryder"] .wbe-text-face {
+  --glyph-stroke: clamp(2.4px, .12em, 5px);
+  --glyph-step: clamp(.95px, .034em, 1.6px);
+  --glyph-softness: clamp(1.15px, .06em, 2.7px);
+}
+/* A saved stroke uses the same wall-specific width and shadows as the original automatic edge. */
+#wall-app .wbe-text-face[data-stroke="custom"] {
+  -webkit-text-stroke: var(--glyph-stroke, clamp(.8px, .062em, 2.6px)) var(--glyph-edge);
+  paint-order: stroke fill;
+  filter: none;
+}
+#wall-app .wbe-text-face[data-stroke="none"] {
+  -webkit-text-stroke: 0;
+  text-shadow: none !important;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #wall-app .wall-canvas, #wall-app .wall-canvas::before { transition: none; }
+}
+
+/* The sheet keeps its posting coordinates. Only its camera and crop change. */
+.wall-plane {
+  position:absolute;inset:0;isolation:isolate;transform-origin:center;
+  transition:transform 360ms cubic-bezier(.22,.76,.22,1);
+}
+#wall-app .wall-canvas {
+  overflow:visible;clip-path:inset(0);
+  transition:clip-path 360ms cubic-bezier(.22,.76,.22,1);
+}
+#wall-app .wbe-permanent {overflow:visible}
+body.map-open #wall-app .wall-plane {
+  transform:translate(var(--sheet-x),var(--sheet-y)) scale(var(--sheet-fit));
+  pointer-events:none;
+}
+body.map-open #wall-app .wall-canvas {
+  clip-path:inset(calc(-1 * var(--sheet-bleed-y, 50vh)) calc(-1 * var(--sheet-bleed-x, 50vw)));
+}
+#wall-app::after {
+  content:"";position:absolute;inset:0;z-index:24;pointer-events:none;opacity:0;
+  background:rgb(246 244 237 / .26);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);
+  visibility:hidden;transition:opacity 260ms ease,visibility 0s linear 360ms;
+}
+body.map-open #wall-app::after {visibility:visible;opacity:1;transition-delay:0s}
+body.map-open #wall-app .wbe-wall-overlay {opacity:1;filter:none}
+body.map-open #wall-app :is(.side-rail,.rail-top,.tool-rack,.ink-dock,.mascot-peek,.masthead,.sheet-footer,#editor-panel) {pointer-events:none}
+body.map-open #wall-app[data-edition=press] :is(.side-rail,.masthead,.sheet-footer,#editor-panel,.rail-top,.mascot-peek) {visibility:hidden}
+@media (max-width:700px) and (orientation:portrait) {
+  #wall-app[data-edition=study] :is(.ink-dock,#tool-rack,.rail-top) {
+    transition:transform 240ms ease,opacity 180ms ease,visibility 0s;
+  }
+  body.map-open #wall-app[data-edition=study] :is(.ink-dock,#tool-rack,.rail-top) {
+    opacity:0;transform:translateY(100%);transition-delay:0s,0s,240ms;
+  }
+  body.map-open #wall-app[data-edition=study] .rail-top {transform:translateX(105%)}
+}
+body.map-open #wall-app[data-edition=press] {overflow:clip}
+body.map-open #wall-app[data-edition=press] :is(.board-stage,.wall-side,.board-layout) {
+  overflow:visible;background:transparent;box-shadow:none;border-color:transparent;
+}
+#wall-app .press-wall-imprint {visibility:hidden}
+body.map-open #wall-app .press-wall-imprint {visibility:visible}
+.press-wall-imprint .sign-copy {display:grid;font:650 .82em/1.12 var(--body-font)}
+.press-wall-imprint strong {font:680 1.2em/1.14 var(--ui-font)}
+@media (prefers-reduced-motion: reduce) {
+  #wall-app .wall-plane,#wall-app .wall-canvas,#wall-app::after {transition:none}
+}
+@media(max-width:700px) and (orientation:portrait) {
+  #wall-app[data-studio]:has(#notification-btn:not([hidden])) .wall-sign {max-width:calc(100% - 12.65rem)}
+  #wall-app[data-studio]:has(#notification-btn:not([hidden])) .board-meta {flex-wrap:wrap;row-gap:.3rem}
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园墙 · 设计比较</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/designs.css">
+</head>
+<body>
+  <main>
+    <header><h1>校园墙设计比较</h1></header>
+    <nav aria-label="对比同一操作下的三套设计">
+      <button type="button" aria-pressed="true" data-state="wall">主墙</button>
+      <button type="button" aria-pressed="false" data-state="map">打开地图</button>
+      <button type="button" aria-pressed="false" data-state="text">文字</button>
+      <button type="button" aria-pressed="false" data-state="draw">绘画</button>
+      <button type="button" aria-pressed="false" data-state="pdf">PDF</button>
+    </nav>
+    <section class="choices" aria-label="三个版本">
+      <article>
+        <a class="model" href="/?design=sketch" aria-label="打开手写草稿完整版"><iframe src="/?design=sketch&amp;study=1" title="手写草稿预览" tabindex="-1" inert></iframe></a>
+        <div class="caption"><h2><span>A</span> 手写草稿</h2><a href="/?design=sketch">打开版本 A</a></div>
+        <p>手写字形、蓝色笔触和浅绿建筑。</p>
+      </article>
+      <article>
+        <a class="model" href="/?design=plan" aria-label="打开建筑制图完整版"><iframe src="/?design=plan&amp;study=1" title="建筑制图预览" tabindex="-1" inert></iframe></a>
+        <div class="caption"><h2><span>B</span> 建筑制图</h2><a href="/?design=plan">打开版本 B</a></div>
+        <p>细蓝图线、精确字标和清晰的建筑轮廓。</p>
+      </article>
+      <article>
+        <a class="model" href="/?design=ink" aria-label="打开白纸黑墨完整版"><iframe src="/?design=ink&amp;study=1" title="白纸黑墨预览" tabindex="-1" inert></iframe></a>
+        <div class="caption"><h2><span>C</span> 白纸黑墨</h2><a href="/?design=ink">打开版本 C</a></div>
+        <p>全屏墙面、海报字形与明亮的校园地图。</p>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="/designs.js"></script>
+</body>
+</html>

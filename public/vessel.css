@@ -1,0 +1,92 @@
+.ink-vessel {
+  display:block;width:100%;height:100%;overflow:visible;
+  --glass-edge:#4a4c4ec4;--inner-edge:#8486888f;--lip-side:#c0c1c265;
+}
+.ink-vessel path {stroke-linejoin:round;stroke-linecap:round}
+.team-ink-canvas {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+[data-vessel="team"] {position:relative}
+.team-reading-overlay {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.team-glass-reading {
+  fill:#fff;font-family:var(--vessel-digits);font-weight:var(--vessel-digit-weight);
+  font-variant-numeric:lining-nums tabular-nums;font-kerning:none;pointer-events:none;
+}
+.team-glass-reading text {
+  stroke:#15262b;stroke-width:.091em;stroke-linejoin:round;paint-order:stroke fill;
+}
+.team-glass-reading [data-part="team-capacity"] {
+  transform-box:fill-box;transform-origin:50% 100%;transform:scale(var(--vessel-limit-scale,1));
+}
+.team-glass-reading .ink-draft-note {font-weight:650;stroke-width:.095em}
+.is-over .team-glass-reading .ink-draft-note {fill:#ffe5dd;stroke:#5a241a}
+.vessel-edge,.vessel-inner,.vessel-heel,.vessel-surface-line,.vessel-rim-glint {fill:none}
+.vessel-edge {stroke:var(--glass-edge);stroke-width:1.8}
+.vessel-inner {stroke:var(--inner-edge);stroke-width:.85;opacity:.9}
+.vessel-heel {stroke:#858688;stroke-width:1.05;opacity:.66}
+.vessel-surface-line {stroke:#d7e2db;stroke-width:.65;opacity:.57}
+.vessel-facet {fill:#fff;opacity:.36}
+.vessel-facet.soft {opacity:.16}
+.vessel-neck-glint {fill:#fff;opacity:.91}
+.vessel-lip-side {fill:var(--lip-side);stroke:var(--glass-edge);stroke-width:1.15}
+.vessel-aperture {fill:#a8aaac29}
+.vessel-throat {fill:#73757760}
+.vessel-rim {stroke:var(--glass-edge);stroke-width:1.25}
+.vessel-rim-glint {stroke:#fff;stroke-width:.95;opacity:.9}
+:root {
+  --vessel-digits:"Bricolage Grotesque","DM Sans",sans-serif;
+  --vessel-limit-scale:1;
+  --vessel-digit-weight:730;
+}
+:root[data-ink-type="editorial"] {--vessel-digits:"DM Serif Text",Georgia,serif;--vessel-digit-weight:400}
+:root[data-ink-type="mono"] {--vessel-digits:ui-monospace,"SFMono-Regular",Consolas,monospace}
+:root[data-ink-ratio="lower"] {--vessel-limit-scale:1.1}
+.vessel-reading {
+  font-family:var(--vessel-digits);font-weight:var(--vessel-digit-weight);font-variant-numeric:tabular-nums;
+  fill:currentColor;pointer-events:none;
+}
+.vessel-reading text {stroke:var(--number-keyline);stroke-width:1.45;stroke-linejoin:round;paint-order:stroke fill}
+.vessel-reading-dry {color:#fff;--number-keyline:#293a3a}
+.vessel-reading-wet {color:#fff;--number-keyline:#182423}
+.vessel-reading-draft {font-weight:690}
+.is-over .vessel-reading-dry {color:#fff;--number-keyline:#572421}
+.is-over .ink-vessel {--glass-edge:#b22c28;--inner-edge:#c77870;--lip-side:#e9c8bf;animation:ink-rattle .36s ease-in-out 2}
+@keyframes ink-rattle {20%,65%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+.bottle-button.ink-interactive {touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ink-interactive.ink-pressed {cursor:grabbing}
+.ink-interactive #tank-drawing {
+  transform-origin:52% 72%;transform:rotate(var(--ink-angle,0deg)) scale(var(--ink-press-scale,1));
+  transition:transform .5s cubic-bezier(.2,1.52,.37,1);
+}
+.ink-interactive.ink-pressed #tank-drawing {--ink-press-scale:.965;transition-duration:.10s}
+.ink-interactive.ink-dragging #tank-drawing {--ink-press-scale:1;transition-duration:.045s}
+.ink-interactive .vessel-slosh {
+  transform-box:view-box;transform-origin:52% 65%;transform:rotate(var(--ink-slosh,0deg));
+  transition:transform .66s cubic-bezier(.22,1.58,.39,1);
+}
+.ink-dragging .vessel-slosh {transition-duration:.13s}
+.ink-pressed .vessel-rim-glint {stroke-width:1.7}
+.vessel-bubbles {fill:none;stroke:#edf4ef;stroke-width:.78;pointer-events:none}
+.vessel-bubbles circle {opacity:0}
+.ink-bubbling .vessel-bubbles circle {
+  animation:ink-bubble-rise .86s cubic-bezier(.25,.62,.43,.97) var(--delay) both;
+}
+@keyframes ink-bubble-rise {
+  0% {opacity:0;transform:translate(0,0)}
+  15% {opacity:.72}
+  76% {opacity:.55}
+  100% {opacity:0;transform:translate(var(--drift),var(--rise))}
+}
+@media(prefers-reduced-motion:reduce) {
+  .is-over .ink-vessel,.ink-bubbling .vessel-bubbles circle {animation:none}
+  .ink-interactive #tank-drawing,.ink-interactive .vessel-slosh {transform:none;transition:none}
+}
+
+[data-vessel="fluid"] {position:relative;display:block;isolation:isolate}
+.fluid-bottle-canvas {position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.ink-interactive #tank-drawing[data-vessel="fluid"] {transform:none;transition:none}
+[data-vessel="fluid"].is-over .fluid-bottle-canvas {animation:ink-rattle .36s ease-in-out 2}
+@media(prefers-reduced-motion:reduce){[data-vessel="fluid"].is-over .fluid-bottle-canvas {animation:none}}
+/* The typewriter has pale enamel keys beside the upper reading. */
+[data-bottle-skin="writing"] .team-glass-reading text {
+  stroke:#142825;
+  stroke-width:.14em;
+}
