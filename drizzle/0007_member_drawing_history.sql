@@ -1,0 +1,1 @@
+CREATE INDEX `posts_member_drawings` ON `posts` (`member_id`,`sequence`) WHERE json_extract(nullif(body, ''), '$.kind') = 'draw';
