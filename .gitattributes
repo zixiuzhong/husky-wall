@@ -1,0 +1,12 @@
+* text=auto
+public/pdfjs/** linguist-vendored
+public/fonts/** linguist-vendored
+public/labs/glass-mesh-data.js linguist-generated
+public/map-data.js linguist-generated
+*.webp binary
+*.gif binary
+*.woff2 binary
+*.ttf binary
+*.bcmap binary
+*.pfb binary
+*.wasm binary
