@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink bottle studio · Husky Wall</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/labs/base.css"><link rel="stylesheet" href="/vessel.css"><link rel="stylesheet" href="/labs/bottle.css">
+</head><body><header class="lab-nav" data-lab-nav="bottle"></header>
+<main class="bottle-workspace">
+<h1>Ink bottle studio</h1>
+<div class="bottle-workbench">
+  <section class="bottle-preview" aria-label="Interactive bottle preview">
+    <div class="preview-heading"><h2>Live preview</h2><button id="shake" class="shake" type="button">Shake bottle</button></div>
+    <div class="bottle-stage">
+      <button type="button" id="bottle-touch" aria-label="Shake the bottle. Use the left and right arrow keys to change its resting angle."><span id="bottle-model" aria-hidden="true"></span></button>
+    </div>
+    <p class="gesture-hint">Drag to tilt · Tap for bubbles</p>
+    <div class="balance-preview">
+      <label for="scenario">Wallet preview</label><select id="scenario"><option value="available">Available Ink</option><option value="draft" selected>Draft reservation</option><option value="over">Over budget</option><option value="empty">Empty tank</option><option value="unlimited">Unlimited Ink</option></select>
+      <span class="wallet-note" id="wallet-reading" role="status"></span>
+    </div>
+  </section>
+  <section class="bottle-controls" aria-label="Bottle settings">
+    <fieldset><legend>Glass</legend>
+      <div class="shape-picks" id="shapes" role="group" aria-label="Bottle shape"></div>
+      <label class="bottle-slider" for="scale"><span>Bottle scale</span><output id="scale-reading" for="scale"></output>
+        <input id="scale" type="range" min=".78" max="1.22" step=".01"></label>
+      <label class="bottle-slider" for="tilt"><span>Resting angle</span><output id="tilt-reading" for="tilt"></output>
+        <input id="tilt" type="range" min="-32" max="32" step="1"></label>
+      <label class="bottle-slider" for="glass"><span>Glass thickness</span><output id="glass-reading" for="glass"></output>
+        <input id="glass" type="range" min="0" max="1" step=".01"></label>
+    </fieldset>
+    <fieldset><legend>Liquid</legend>
+      <div class="bottle-pigment"><label for="pigment">Ink color</label><div><input id="pigment" type="color"><output id="pigment-reading" for="pigment"></output></div></div>
+      <label class="bottle-slider" for="viscosity"><span>Viscosity</span><output id="viscosity-reading" for="viscosity"></output>
+        <input id="viscosity" type="range" min="0" max="1" step=".01"></label>
+      <label class="bottle-slider" for="bubbles"><span>Bubble amount</span><output id="bubbles-reading" for="bubbles"></output>
+        <input id="bubbles" type="range" min="0" max="1" step=".01"></label>
+    </fieldset>
+    <div id="lab-actions"></div>
+  </section>
+</div></main><script type="module" src="/labs/bottle.js"></script></body></html>

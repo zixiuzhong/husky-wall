@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink limits · Husky Wall</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/labs/base.css"><link rel="stylesheet" href="/labs/limits.css"></head>
+<body class="limits-lab">
+<header class="lab-nav" data-lab-nav="limits"></header>
+<main class="limits-workspace">
+  <div class="limits-heading"><h1>Ink limits</h1><p>Test the size and cost of a wall post.</p></div>
+  <div class="limits-layout">
+    <section class="limits-experiment" aria-label="Post simulator">
+      <div class="limits-toolbar">
+        <div class="limits-media" role="group" aria-label="Post type">
+          <button type="button" data-kind="text" aria-pressed="true">Text</button><button type="button" data-kind="draw" aria-pressed="false">Drawing</button><button type="button" data-kind="image" aria-pressed="false">Image</button><button type="button" data-kind="pdf" aria-pressed="false">PDF</button>
+        </div>
+        <label class="limits-board-label">Wall <select id="board"><option value="ryder">Ryder · 1×</option><option value="main">Main · 2×</option></select></label>
+      </div>
+      <div class="limits-wall" id="sample-wall" data-board="ryder">
+        <div id="allowance-frame" class="limits-allowance" hidden aria-hidden="true"></div>
+        <div class="limits-frame" id="sample-frame">
+          <div class="limits-wall-text" id="wall-text"></div>
+          <canvas class="limits-draw" id="draw-canvas" aria-label="Draw a test stroke using the mouse, trackpad or touchscreen" hidden></canvas>
+          <div class="limits-page" id="pdf-face" hidden><span id="pdf-tag">PDF</span></div>
+        </div>
+      </div>
+      <div class="limits-frame-controls">
+        <label>Frame width <input id="frame-w" type="range" min="4" max="100" value="48"><output for="frame-w"></output></label>
+        <label>Frame height <input id="frame-h" type="range" min="4" max="100" value="34"><output for="frame-h"></output></label>
+      </div>
+      <div class="limits-sample" id="text-sample"><label for="sample-text">Test text</label><textarea id="sample-text" rows="2" maxlength="12000">Meet me at Ryder</textarea>
+        <label class="limits-type-size">Font size <input id="type-size" type="range" min="5" max="150" value="40"><output for="type-size">40 px</output></label></div>
+      <div class="limits-sample" id="draw-sample" hidden><div class="limits-brush"><label>Brush <select id="sample-brush"><option value="marker">Marker</option><option value="skinny-cap">Skinny cap</option><option value="fat-cap">Fat cap</option><option value="splatter-cap">Splatter cap</option><option value="mop">Mop</option></select></label>
+        <label class="limits-type-size">Paint flow <input id="sample-flow" type="range" min="20" max="100" value="100"><output for="sample-flow">100%</output></label></div><div class="limits-buttons"><button id="draw-sample-add" type="button">Retrace sample</button><button id="draw-undo" type="button">Undo</button><button id="draw-clear" type="button">Clear</button></div></div>
+      <div class="limits-sample" id="pdf-sample" hidden>
+        <div class="limits-pdf-row"><label for="sample-kib">Simulate size (KiB)</label><input id="sample-kib" type="number" min="1" max="32768" value="300"></div>
+        <label class="limits-pick">Choose a local file <input id="pdf-file" type="file" aria-describedby="pdf-help"></label><small id="pdf-help" role="status">Files stay on this device.</small>
+      </div>
+    </section>
+    <aside class="limits-inspector" aria-label="Trial budget and rules">
+      <section class="limits-budget">
+        <div class="limits-budget-row"><label for="budget">Trial budget</label><span><input type="number" id="budget" min="0" max="100000" step="1" value="50"> Ink</span></div>
+        <div class="limits-meter"><i id="ink-used"></i></div>
+        <div class="limits-stats"><div><small>Sample cost</small><strong id="sample-cost">–</strong></div><div><small id="remaining-label">Remaining</small><strong id="remaining">–</strong></div></div>
+        <p id="sample-measure"></p><p id="capacity"></p><label class="limits-compare"><input type="checkbox" id="show-allowance"> Show equivalent solid area</label><p id="violation" role="status" hidden></p>
+      </section>
+      <section class="limits-rules"><h2 id="rule-title">Text rules</h2>
+        <div class="limits-rule"><label id="rate-label" for="rate">Base rate (px/Ink)</label><input id="rate" type="number" inputmode="numeric" required></div>
+        <div class="limits-rule"><label for="edge">Maximum frame side (%)</label><input id="edge" type="number" min="4" max="100" required></div>
+        <div class="limits-rule"><label id="ceiling-label" for="ceiling">Maximum characters</label><input id="ceiling" type="number" inputmode="numeric" required></div>
+
+        <p class="limits-help">Measured on a 1,000 × 625 wall. Text uses glyph area. Paint is weighted by opacity, and retracing the same mark costs no extra. Uploaded files use their placed area.</p>
+      </section>
+      <div id="lab-actions"></div>
+    </aside>
+  </div>
+</main><script type="module" src="/labs/limits.js"></script></body></html>

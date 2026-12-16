@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brush studio · Husky Wall</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/labs/base.css"><link rel="stylesheet" href="/labs/brushes.css">
+</head><body><header class="lab-nav" data-lab-nav="brushes"></header>
+<main class="brush-lab">
+  <h1>Brush studio</h1>
+  <div class="brush-workbench">
+    <section class="paint-desk" aria-label="Practice wall">
+      <div class="wall-toolbar"><h2>Practice wall</h2><div class="history"><button type="button" id="undo" aria-label="Undo" title="Undo" disabled></button><button type="button" id="redo" aria-label="Redo" title="Redo" disabled></button><button id="clear">Clear</button></div></div>
+      <div class="paint-wall"><canvas id="canvas" width="1000" height="650" aria-label="Practice drawing canvas. Use a mouse, trackpad or touchscreen to paint."></canvas></div>
+      <div class="wall-footer"><p id="draw-status" role="status">Drag to paint on the wall.</p><button id="sample">Load sample</button></div>
+    </section>
+    <aside class="brush-inspector" aria-label="Brush settings">
+      <fieldset class="personal-tools" id="personal-tools" disabled>
+        <legend>Brushes</legend>
+        <div class="brush-list" id="brush-list" role="group" aria-label="Brush and tool"></div>
+        <fieldset class="brush-palette"><legend>Paint color</legend><div id="palette"></div></fieldset>
+        <label class="control"><span>Brush size</span><output id="size-value">6</output><input id="size" type="range" min="1" max="36" value="6"></label>
+        <canvas id="response" width="560" height="95" aria-label="Live brush response sample"></canvas>
+        <details class="brush-details">
+          <summary id="customize-title">Brush settings</summary>
+          <div class="brush-list" id="extra-brushes" role="group" aria-label="More brushes"></div>
+          <div id="tuning"></div>
+        </details>
+      </fieldset>
+      <p class="brush-sync" id="brush-sync" role="status"></p>
+      <a id="profile-link" href="/?wallAccount=profile" target="_blank" rel="noopener" hidden>Sign in to sync your brushes</a>
+      <details class="brush-details" id="wall-defaults" hidden>
+        <summary>Wall defaults</summary>
+        <fieldset class="start-paint"><legend>Starting tools for new painters</legend>
+          <label><span>Brush</span><select id="starting-brush"></select></label>
+          <label class="control"><span>Brush size</span><output id="starting-size-value">6</output><input id="starting-size" type="range" min="1" max="36" value="6"></label>
+          <div id="wall-tuning"></div>
+        </fieldset>
+        <div id="lab-actions"></div>
+      </details>
+    </aside>
+  </div>
+</main><script type="module" src="/labs/brushes.js"></script></body></html>

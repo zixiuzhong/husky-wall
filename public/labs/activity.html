@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex"><title>Wall admin · Husky Wall</title>
+  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/labs/base.css"><link rel="stylesheet" href="/labs/activity.css">
+  <link rel="stylesheet" href="/labs/activity-trend.css">
+  <link rel="stylesheet" href="/labs/timeline.css">
+  <link rel="stylesheet" href="/labs/wall-replay.css">
+</head>
+<body>
+<header class="lab-nav" data-lab-nav></header>
+<main>
+  <header class="mast"><div><h1>Wall admin</h1><p id="range-label"></p></div>
+    <button type="button" id="refresh" hidden>Refresh data</button>
+  </header>
+  <p id="status" role="status">Checking your account…</p>
+  <a id="sign-in" href="/?wallAccount=profile" hidden>Sign in to Husky Wall</a>
+  <div id="report" hidden>
+    <div class="tabs" role="tablist" aria-label="Wall admin">
+      <button role="tab" id="tab-directory" aria-controls="directory" aria-selected="false" tabindex="-1">Members</button>
+      <button role="tab" id="tab-work" aria-controls="work" aria-selected="false" tabindex="-1">Published work</button>
+      <button role="tab" id="tab-daily" aria-controls="daily" aria-selected="true">Daily activity</button>
+      <button role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" tabindex="-1">Timeline</button>
+    </div>
+    <section id="activity-overview" aria-label="Activity overview">
+      <div class="range-bar">
+        <div class="segments" role="group" aria-label="Reporting period" id="period">
+          <button type="button" data-days="1" aria-pressed="false">Today</button>
+          <button type="button" data-days="7" aria-pressed="true">7 days</button>
+          <button type="button" data-days="30" aria-pressed="false">30 days</button>
+        </div>
+        <span id="total"></span>
+      </div>
+      <div class="totals" id="activity-totals" role="group" aria-label="Choose a daily trend">
+        <button type="button" data-metric="newMembers" aria-pressed="false" aria-controls="daily-trend"><span>New members</span><strong id="newMembers">—</strong><small id="new-note"></small></button>
+        <button type="button" data-metric="active" aria-pressed="true" aria-controls="daily-trend"><span>Active members</span><strong id="active">—</strong><small id="active-note"></small></button>
+        <button type="button" data-metric="posts" aria-pressed="false" aria-controls="daily-trend"><span>Posts published</span><strong id="post-count">—</strong><small id="post-note"></small></button>
+        <button type="button" data-metric="ink" aria-pressed="false" aria-controls="daily-trend"><span>Ink spent</span><strong id="ink">—</strong><small id="ink-note"></small></button>
+      </div>
+    </section>
+    <div class="ledger">
+      <section role="tabpanel" id="daily" aria-labelledby="tab-daily">
+        <div id="daily-trend" hidden></div>
+        <div class="table-intro"><h2>Daily breakdown</h2><p>Boston time</p></div>
+        <div class="table-wrap" tabindex="0" aria-label="Daily activity table">
+          <table><caption class="sr">Wall activity by Boston calendar day</caption><thead><tr>
+            <th scope="col">Date</th><th scope="col">New members</th><th scope="col">Active members</th><th scope="col">Posts</th><th scope="col">Ink spent</th>
+          </tr></thead><tbody id="history"></tbody></table>
+        </div>
+        <footer id="coverage"></footer>
+      </section>
+      <section role="tabpanel" id="timeline" aria-labelledby="tab-timeline" hidden>
+        <div class="timeline-filters">
+          <div class="segments" id="event-types" role="group" aria-label="Event type">
+            <button type="button" data-kind="all" aria-pressed="true">All</button>
+            <button type="button" data-kind="post" aria-pressed="false">Posts</button>
+            <button type="button" data-kind="comment" aria-pressed="false">Comments</button>
+            <button type="button" data-kind="registration" aria-pressed="false">Signups</button>
+            <button type="button" data-kind="team" aria-pressed="false">Teams</button>
+          </div>
+          <select id="event-board" aria-label="Filter events by wall"><option value="all">All walls</option></select>
+        </div>
+        <div class="timeline-columns">
+          <section class="timeline-stream" aria-label="Wall events">
+            <div class="timeline-scroll" tabindex="0" aria-label="Event history, newest first">
+              <ol id="event-list"></ol>
+              <p id="event-status" role="status"></p>
+              <button type="button" id="event-more" hidden>Load earlier events</button>
+            </div>
+            <small id="event-note"></small>
+          </section>
+          <section class="timeline-replay" aria-labelledby="replay-title">
+            <header>
+              <h2 id="replay-title">Wall replay</h2>
+              <select id="replay-board" aria-label="Wall to replay"></select>
+              <button type="button" id="replay-expand" aria-label="Expand wall replay" aria-haspopup="dialog">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 8V2h6M12 2h6v6M18 12v6h-6M8 18H2v-6"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></svg>
+              </button>
+            </header>
+            <div class="replay-stage">
+              <div id="wall-frame"></div>
+              <div id="replay-message">
+                <span id="replay-status" role="status"></span>
+                <button type="button" id="replay-retry" hidden>Try again</button>
+              </div>
+            </div>
+            <div class="replay-info">
+              <span id="replay-date"></span><span id="replay-count"></span>
+            </div>
+            <div class="replay-controls">
+              <button id="replay-play" type="button" aria-label="Play wall history" disabled>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2.5V17.5L17 10Z"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>
+              </button>
+              <button id="replay-previous" type="button" aria-label="Previous wall state" disabled>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3h2v14H3zM16 3v14L6 10Z"/></svg>
+              </button>
+              <input id="replay-position" type="range" aria-label="Wall history by post" min="0" step="1" max="0" value="0" disabled>
+              <button id="replay-next" type="button" aria-label="Next wall state" disabled>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM4 3v14l10-7Z"/></svg>
+              </button>
+              <button id="replay-latest" type="button" disabled>Latest</button>
+            </div>
+          </section>
+        </div>
+        <dialog id="replay-dialog" aria-label="Expanded wall replay"></dialog>
+      </section>
+      <section role="tabpanel" id="directory" aria-labelledby="tab-directory" hidden>
+        <div class="table-intro"><h2>Member directory</h2><p id="result-count"></p></div>
+        <div class="tools">
+          <form id="search"><input type="search" name="q" maxlength="254" aria-label="Member name, ID or exact email" placeholder="Name, ID or exact email"><button>Search</button></form>
+          <label>Sort by <select id="sort"><option value="ink">Most Ink spent</option><option value="posts">Most posts</option><option value="recent">Last active</option><option value="joined">Newest members</option><option value="name">Name A–Z</option></select></label>
+        </div>
+        <div class="ink-legend" aria-label="Personal Ink meter key"><strong>Personal Ink today</strong>
+          <span><i class="available" aria-hidden="true"></i>Available</span><span><i class="spent" aria-hidden="true"></i>Used or deducted</span>
+          <small>Length shows capacity. Above 100 Ink, the scale compresses.</small>
+        </div>
+        <div class="table-wrap member-wrap" tabindex="0" aria-label="Member activity table">
+          <table class="member-table" role="table"><caption class="sr">Personal Ink today and member activity for the selected period</caption><thead><tr>
+            <th scope="col">Member</th><th scope="col">Available / capacity</th><th scope="col">Joined</th><th scope="col">Last active</th><th scope="col">Active days</th><th scope="col">Posts</th><th scope="col">Ink spent</th>
+          </tr></thead><tbody id="members"></tbody></table>
+        </div>
+        <footer class="pages"><span>Shared Ink is attributed to the member whose tank paid.</span>
+          <div id="pager" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+        </footer>
+      </section>
+      <section role="tabpanel" id="work" aria-labelledby="tab-work" hidden>
+        <div class="table-intro"><h2>Published work</h2><p>All dates</p></div>
+        <div id="author-filter" hidden><span id="filter"></span><button id="all-posts">Clear filter</button></div>
+        <div class="table-wrap" tabindex="0" aria-label="Published work table">
+          <table class="works"><caption class="sr">Published posts available to moderate</caption><thead><tr>
+            <th scope="col">Work</th><th scope="col">Author</th><th scope="col">Wall</th><th scope="col">Published</th><th scope="col"><span class="sr">Actions</span></th>
+          </tr></thead><tbody id="posts"></tbody></table>
+        </div>
+        <footer>Removing a post also removes its comments. <button id="more-posts" hidden>Load more posts</button></footer>
+      </section>
+    </div>
+  </div>
+</main>
+<dialog id="confirm" aria-labelledby="confirm-title"><form method="dialog"><h2 id="confirm-title">Remove this post?</h2><p id="which"></p>
+  <p>This removes the post and its comments from the wall.</p>
+  <div><button value="cancel" autofocus>Cancel</button><button value="remove" class="danger">Remove post</button></div>
+</form></dialog>
+<dialog id="member-ink" aria-labelledby="ink-dialog-label ink-member">
+  <header class="dialog-head"><div><span class="ink-dialog-kicker" id="ink-dialog-label">Personal Ink</span><h2 id="ink-member">Personal Ink</h2><span id="ink-member-id"></span></div>
+    <button type="button" data-close aria-label="Close Ink settings">Close</button></header>
+  <div id="ink-content" hidden>
+    <div class="ink-summary">
+      <dl><div><dt>Available</dt><dd id="ink-available"></dd></div><div><dt>Capacity today</dt><dd id="ink-capacity"></dd></div><div><dt>Spent today</dt><dd id="ink-used"></dd></div></dl>
+      <div id="ink-balance"></div>
+      <div class="ink-legend ink-dialog-key" id="ink-key"><span><i class="available" aria-hidden="true"></i>Available</span>
+        <span><i class="spent" aria-hidden="true"></i><span id="ink-unavailable"></span></span></div>
+    </div>
+    <p class="ink-scope" id="ink-effect"></p>
+    <form id="ink-cap-form">
+      <label for="ink-cap">Daily base limit</label><p class="ink-help" id="ink-cap-help"></p>
+      <div class="ink-controls"><input id="ink-cap" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="16" autocomplete="off" aria-describedby="ink-cap-help" required>
+        <button type="submit" id="ink-save-cap">Save limit</button></div>
+      <button type="button" id="ink-default-cap" class="ink-text-button" hidden>Use campus default</button>
+    </form>
+    <section class="ink-today" aria-labelledby="ink-today-title"><h3 id="ink-today-title">Today’s balance</h3>
+      <div class="ink-refresh-row"><button type="button" id="ink-reset" aria-describedby="ink-refresh-help">Refresh Ink</button><small id="ink-refresh-help"></small></div>
+      <label for="ink-amount">Adjustment amount</label>
+      <div class="ink-controls"><input id="ink-amount" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="16" autocomplete="off" placeholder="0" aria-describedby="ink-amount-help">
+        <button type="button" id="ink-add">Add Ink</button><button type="button" id="ink-deduct">Deduct Ink</button></div>
+      <p class="ink-help" id="ink-amount-help"></p>
+    </section>
+  </div>
+  <p id="ink-status" role="status" aria-live="polite"></p>
+  <button type="button" id="ink-retry" hidden>Reload balance</button><button type="button" id="ink-repeat" hidden>Retry this change</button>
+</dialog>
+<dialog id="post-detail" aria-labelledby="detail-title">
+  <header class="dialog-head"><h2 id="detail-title">Published work</h2><button type="button" data-close>Close</button></header>
+  <p id="detail-byline"></p><div id="detail-content"></div><p id="detail-status" role="status"></p>
+  <footer><button type="button" class="danger" id="detail-remove" hidden>Remove post</button></footer>
+</dialog>
+<script type="module" src="/labs/activity.js"></script>
+</body>
+</html>
